@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Valentine 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Baloo 2', cursive;
+      background-color: #ffd6e8;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating white hearts */
+    .bg-heart {
+      position: absolute;
+      color: white;
+      opacity: 0.5;
+      animation: floatHearts 12s linear infinite;
+    }
+
+    @keyframes floatHearts {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120vh); }
+    }
+
+    /* Glitter sparkles */
+    .glitter {
+      position: absolute;
+      color: #fff;
+      font-size: 18px;
+      animation: sparkle 4s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Babu Dudu stickers */
+    .sticker {
+      position: absolute;
+      width: 70px;
+      animation: floatSticker 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSticker {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-20px); }
+    }
+
+    /* Center card */
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 25px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 26px;
+      margin-bottom: 25px;
+    }
+
+    .bow {
+      position: absolute;
+      font-size: 28px;
+    }
+
+    .bow1 { top: -15px; left: -10px; }
+    .bow2 { top: -15px; right: -10px; }
+    .bow3 { bottom: -15px; left: -10px; }
+    .bow4 { bottom: -15px; right: -10px; }
+
+    .btn {
+      padding: 12px 22px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: none;
+      background-color: #ff85a2;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #ff4d88;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "bg-heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (30 + Math.random() * 40) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+  }, 800);
+
+  // Glitter effect
+  setInterval(() => {
+    const g = document.createElement("div");
+    g.className = "glitter";
+    g.innerHTML = "✨";
+    g.style.left = Math.random() * 100 + "vw";
+    g.style.fontSize = (12 + Math.random() * 10) + "px";
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 4000);
+  }, 300);
+</script>
+
+<!-- Babu Dudu Stickers (you can replace image links if you want different ones) -->
+<img src="https://media.tenor.com/6Xg9n1lJk3wAAAAi/bubu-dudu-bear-love.gif" class="sticker" style="top:10%; left:5%;">
+<img src="https://media.tenor.com/6Xg9n1lJk3wAAAAi/bubu-dudu-bear-love.gif" class="sticker" style="bottom:10%; right:5%;">
+<img src="https://media.tenor.com/7h9I7H5PHeAAAAAi/bubu-dudu.gif" class="sticker" style="top:15%; right:10%;">
+<img src="https://media.tenor.com/7h9I7H5PHeAAAAAi/bubu-dudu.gif" class="sticker" style="bottom:15%; left:10%;">
+
+<div class="card">
+  <div class="bow bow1">🎀</div>
+  <div class="bow bow2">🎀</div>
+  <div class="bow bow3">🎀</div>
+  <div class="bow bow4">🎀</div>
+
+  <h1>Will You Be My Valentine? 💖</h1>
+  <button class="btn" onclick="location.href='letter.html'">Open My Letter 💌</button>
+</div>
+
+</body>
+</html>

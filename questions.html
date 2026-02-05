@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine Love Test 💖</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffd6e8, #ffeaf4, #ffd6e8);
+      font-family: 'Comic Sans MS', cursive;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 { color: #ff4d88; margin-top: 20px; }
+
+    .box {
+      background: #fff0f6;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 20px auto;
+      max-width: 420px;
+      box-shadow: 0 0 20px rgba(255,105,180,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    button {
+      display: block;
+      margin: 10px auto;
+      padding: 12px;
+      border-radius: 15px;
+      border: none;
+      background: #ff85a2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4d88;
+      transform: scale(1.05);
+    }
+
+    #feedback {
+      font-size: 18px;
+      margin-top: 10px;
+      font-weight: bold;
+      min-height: 24px;
+    }
+
+    .progress {
+      height: 10px;
+      background: #ffd1e6;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .bar {
+      height: 10px;
+      width: 0%;
+      background: #ff4d88;
+      transition: width 0.4s;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-110vh); }
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 20px;
+      animation: pop 0.6s ease-out forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Prove Your Love 😌💘</h1>
+
+<div class="box">
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h3 id="question"></h3>
+  <div id="options"></div>
+  <div id="feedback"></div>
+</div>
+
+<script>
+const questions = [
+  {q:"What do I call you often as a nickname? 😋",o:["babyy","my love","suar"],a:"suar",c:"yahh that's my baby 😘"},
+  {q:"What was the 1st movie we watched together? 🤨",o:["Half girlfriend","jab we meet","premluu"],a:"jab we meet",c:"yahh you are my future husband 💍"},
+  {q:"What is my favourite chocolate? 🥰",o:["Dairy milk","Milkybar","Kit kat"],a:"Milkybar",c:"dharam barast krne wala ladkaa 💋"},
+  {q:"What is my favourite snack? 🤔",o:["Lays","Kurkure","Joo allah dee dee"],a:"Joo allah dee dee",c:"I am proud of you ysss you cann 😌"},
+  {q:"What is my favourite cartoon character? 😁",o:["Doremon","Shinchan","Barbie gurll"],a:"Shinchan",c:"ahnn meethi doo meethii 💋✨"},
+  {q:"What is my love language? 🥰",o:["Physical touch","Act of service","Doing creative things for loved ones"],a:"Doing creative things for loved ones",c:"bhut hoo gyaa shaddii krtee haii abb 🫣"},
+  {q:"How much do you think I love you? 😶",o:["Thoda thoda","Cheee","Pacific ocean jitna"],a:"Pacific ocean jitna",c:"yrr man toh Karr rha haii apko khaa jaouu cutieeputieee 💋"}
+];
+
+let i=0;
+
+function loadQ(){
+  const q=questions[i];
+  question.innerText=q.q;
+  feedback.innerText="";
+  options.innerHTML="";
+  bar.style.width=((i)/questions.length)*100+"%";
+  q.o.forEach(opt=>{
+    const b=document.createElement("button");
+    b.innerText=opt;
+    b.onclick=()=>check(opt);
+    options.appendChild(b);
+  });
+}
+
+function check(sel){
+  const q=questions[i];
+  if(sel===q.a){
+    feedback.style.color="green";
+    feedback.innerText=q.c;
+    sparkle();
+    i++;
+    setTimeout(()=>{ i<questions.length?loadQ():goFinal(); },1200);
+  }else{
+    feedback.style.color="red";
+    feedback.innerText="Shame on you 😭 you don't love me huh?? Try again!";
+  }
+}
+
+function goFinal(){
+  window.location.href = "final.html";
+}
+
+function sparkle(){
+  for(let s=0;s<8;s++){
+    const sp=document.createElement("div");
+    sp.className="sparkle";
+    sp.innerText="✨";
+    sp.style.left=Math.random()*80+10+"%";
+    sp.style.top=Math.random()*60+20+"%";
+    document.body.appendChild(sp);
+    setTimeout(()=>sp.remove(),600);
+  }
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},800);
+
+loadQ();
+</script>
+
+</body>
+</html>

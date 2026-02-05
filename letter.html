@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💌</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Baloo 2', cursive;
+      background-color: #ffd6e8;
+      overflow-x: hidden;
+      position: relative;
+      padding: 30px 10px;
+    }
+
+    .bg-heart {
+      position: absolute;
+      color: white;
+      opacity: 0.5;
+      animation: floatHearts 12s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatHearts {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120vh); }
+    }
+
+    .glitter {
+      position: absolute;
+      color: white;
+      font-size: 16px;
+      animation: sparkle 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      max-width: 420px;
+      padding: 30px 25px;
+      border-radius: 25px;
+      box-shadow: 0 0 30px rgba(255, 105, 180, 0.35);
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 24px;
+      color: #ff4d88;
+      margin-bottom: 15px;
+    }
+
+    .bow {
+      position: absolute;
+      font-size: 26px;
+    }
+
+    .bow1 { top: -14px; left: -10px; }
+    .bow2 { top: -14px; right: -10px; }
+    .bow3 { bottom: -14px; left: -10px; }
+    .bow4 { bottom: -14px; right: -10px; }
+
+    .next-btn {
+      display: block;
+      margin: 25px auto 0;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 20px;
+      border: none;
+      background-color: #ff85a2;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .next-btn:hover {
+      background-color: #ff4d88;
+      transform: scale(1.05);
+    }
+
+    .formal {
+      font-weight: bold;
+      color: #ff4d88;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "bg-heart";
+    heart.innerHTML = "🤍";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (25 + Math.random() * 35) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 12000);
+  }, 900);
+
+  setInterval(() => {
+    const g = document.createElement("div");
+    g.className = "glitter";
+    g.innerHTML = "✨";
+    g.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(g);
+    setTimeout(() => g.remove(), 4000);
+  }, 350);
+</script>
+
+<div class="card">
+  <div class="bow bow1">🎀</div>
+  <div class="bow bow2">🎀</div>
+  <div class="bow bow3">🎀</div>
+  <div class="bow bow4">🎀</div>
+
+  <div class="title">💌 Official Love Letter 💌</div>
+
+  <p><span class="formal">Hello Mr. Piyush,</span> 🧐💖</p>
+
+  <p>As you can clearly observe, I am attempting something extremely talented here 😌✨  
+  So kindly listen carefully because <b>ek baar hi bataungi bss</b> 🥱</p>
+
+  <p>Dekhooo, I made this website for you. Obviously yes I can —  
+  I am <b>multitalented</b> 💅 You should be thankful 😌</p>
+
+  <p>Even though I am asking you to be my Valentine, I am still a girl 💁‍♀️  
+  Nakre toh hai mere 😤  
+  So answer the questions next and then I will decide if you are <b>kabil</b> or not 😑😂</p>
+
+  <p>Hehehe jokinggg 🤭 I love you baby sooo much 💖  
+  I made this to see you smile 😊</p>
+
+  <p>Babyyy… ache se karna okayyy 😌  
+  Nahi kiya toh… khtm kar dungiii 🔪😤 (joking 😏)</p>
+
+  <p>Aur haan… thoda gift-shift bhi diya karo 🤧🎁  
+  Okay joking again! Only love 💘</p>
+
+  <p style="text-align:center; font-weight:bold; color:#ff4d88;">
+    Now click below and prove your love 😌👇
+  </p>
+
+  <button class="next-btn" onclick="location.href='questions.html'">
+    Go To Love Test 💘
+  </button>
+</div>
+
+</body>
+</html>
